@@ -1,5 +1,6 @@
 const videoService = require("./video.service");
 const { ERRORS, throwError } = require("../../errorCodes");
+const { processVideo } = require("../processing/video.processor");
 
 exports.uploadVideo = async (req, res) => {
   if (!req.file) {
@@ -11,6 +12,8 @@ exports.uploadVideo = async (req, res) => {
     file: req.file,
     user: req.user,
   });
+
+  processVideo(video._id, req.user.orgId);
 
   res.status(201).json(video);
 };

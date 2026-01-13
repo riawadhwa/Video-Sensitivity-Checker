@@ -8,10 +8,11 @@ const initSocket = (server) => {
   });
 
   io.on("connection", (socket) => {
-    console.log("Socket connected:", socket.id);
+    socket.on("join_org", ({ orgId }) => {
+      socket.join(`org:${orgId}`);
+    });
   });
 };
-
 const getIO = () => {
   if (!io) throw new Error("Socket not initialized");
   return io;
